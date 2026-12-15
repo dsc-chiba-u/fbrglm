@@ -189,8 +189,7 @@ single `regularized_glm` object.
 The QR is intercept-stripped and column-centered: for
 $X_c = \mathrm{scale}(X,\, \texttt{center = TRUE},\, \texttt{scale = FALSE})$,
 $\mathrm{rank}(X_c) = \mathrm{rank}(\mathrm{cbind}(1, X)) - 1$
-[@golub2013matrix], so the deficiency set matches what
-`stats::glm.fit` reports on the intercept-included design. Columns
+[@golub2013matrix]. Columns
 whose pivoted-QR diagonal falls below `qr_tol` (default `1e-7`,
 matching LINPACK `dqrls`) are flagged as rank-deficient and handled
 per `rank_policy`; `qr_tol` is the single knob that moves the
@@ -482,8 +481,8 @@ tidymodels pipelines. Continuous integration runs `R CMD check` on
 four platforms per push; a companion Docker image on Docker Hub and
 GHCR pins the R and package versions used in this paper. In a small
 binomial runtime grid (5 iterations per method, raw timings in
-`results/raw/runtime_small_raw.csv`), `fbrglm` sits within roughly
-2--3$\times$ the raw-`glmnet` cost -- comparable to `glmnetUtils`
+`results/raw/runtime_small_raw.csv`), `fbrglm` sits at a median
+2.1--4.5$\times$ the raw-`glmnet` cost -- comparable to `glmnetUtils`
 and lighter than the `parsnip` / `workflows` path. Release at
 [@fbrglm], replication at [@fbrglm-experiments], MIT-licensed.
 Classical SE / z / p / CI are suppressed under regularization
