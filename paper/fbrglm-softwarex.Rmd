@@ -163,10 +163,10 @@ but for imposing a unified interface across pre-existing tools.
 
 The released package is installed from CRAN with
 `install.packages("fbrglm")`; the exact state used in this submission
-is pinned at tag `softwarex-revision-2` and installable with
+is pinned at tag `softwarex-revision-2.1` and installable with
 
 ```r
-remotes::install_github("dsc-chiba-u/fbrglm@softwarex-revision-2")
+remotes::install_github("dsc-chiba-u/fbrglm@softwarex-revision-2.1")
 ```
 
 `fbrglm` exposes two user-facing entry points — `fbrglm()` for a fixed
@@ -483,8 +483,8 @@ four platforms per push; a companion Docker image on Docker Hub and
 GHCR pins the R and package versions used in this paper. In a small
 binomial runtime grid (5 iterations per method, raw timings in
 `results/raw/runtime_small_raw.csv`), `fbrglm` sits within roughly
-2–3$\times$ the raw-`glmnet` cost — comparable to `glmnetUtils` and
-lighter than the `parsnip` / `workflows` path. Release at
+2--3$\times$ the raw-`glmnet` cost -- comparable to `glmnetUtils`
+and lighter than the `parsnip` / `workflows` path. Release at
 [@fbrglm], replication at [@fbrglm-experiments], MIT-licensed.
 Classical SE / z / p / CI are suppressed under regularization
 [@tibshirani2016selective]; dedicated post-selection procedures are
@@ -503,9 +503,8 @@ experimental for unusual configurations; negbin inherits
 and `glmnet`'s numerical machinery: it freezes the training-time
 recipe on the fit object, restores `glm()`'s rank-deficient `NA`
 convention, and prints an explicit inference policy, removing a
-known class of raw-`glmnet` correctness failures. The estimator is
-unchanged; the user gains safety guarantees and a `glm()`-shaped
-API for production scoring.
+known class of raw-`glmnet` correctness failures. The user gains
+safety guarantees and a `glm()`-shaped API for production scoring.
 
 # Funding {-}
 
