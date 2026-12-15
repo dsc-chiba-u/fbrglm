@@ -177,7 +177,8 @@ S3 methods that operate on the returned `regularized_glm` object.
 `fbrglm()` parses the formula against the training data, extracts the
 `terms` object, `xlevels` (factor levels seen at fit time), and
 `contrasts`, builds the numeric design matrix, and hands the pair
-`(x, y)` to `glmnet::glmnet` (or `glmnet::cv.glmnet`) verbatim. It
+`(x, y)` to `glmnet::glmnet` (or `glmnet::cv.glmnet`) after
+applying the column-handling policy specified by `rank_policy`. It
 then wraps the returned `glmnet` (or `cv.glmnet`) object together
 with the frozen model recipe, a rank check performed by QR-pivot on
 the column-centered design matrix (`qr_tol = 1e-7`, with
