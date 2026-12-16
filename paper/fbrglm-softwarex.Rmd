@@ -483,13 +483,12 @@ tidymodels pipelines. Continuous integration runs `R CMD check` on
 four platforms per push; a companion Docker image on Docker Hub and
 GHCR pins the R and package versions used in this paper. In a small
 binomial runtime grid on an Intel Xeon Gold 6226R host (5 iterations
-per method; raw timings in `results/raw/runtime_small_raw.csv`,
-per-cell median / IQR / SD in `results/summary/runtime_small_full.md`,
-environment in `results/summary/environment_metadata.yaml`),
-`fbrglm` sits at a median 1.6--3.5$\times$ the raw-`glmnet` cost
-across four tested configurations -- comparable to `glmnetUtils` and
-lighter than the `parsnip` / `workflows` path; the overhead was not
-measured beyond these configurations. Release at
+per method; per-cell median / IQR / SD and the full environment
+metadata are in `fbrglm-experiments/results/summary/`), `fbrglm`
+sits at a median 1.6--3.5$\times$ the raw-`glmnet` cost across four
+tested configurations -- comparable to `glmnetUtils` and lighter
+than the `parsnip` / `workflows` path; the overhead was not measured
+beyond these configurations. Release at
 [@fbrglm], replication at [@fbrglm-experiments], MIT-licensed.
 Classical SE / z / p / CI are suppressed under regularization
 [@tibshirani2016selective]; dedicated post-selection procedures are
@@ -501,10 +500,10 @@ alternative tolerances, and sensitivity checks are advisable when the
 numerical rank is ambiguous. Cox, multinomial, and mgaussian are
 experimental for unusual configurations; negbin inherits
 `MASS::glm.nb`'s fixed-`theta` fit. Beyond this software context,
-Poisson and gamma GLMs are also staples of statistical process
-control for defect counts and failure rates
-[@montgomery2020spc], a setting the `formula + data + family`
-contract supports directly.
+Poisson, binomial, and gamma GLMs are useful in statistical process
+control for modeling defect counts, defect proportions, and positive
+continuous process measurements, respectively [@montgomery2020spc], a
+setting the `formula + data + family` contract supports directly.
 
 # Conclusions
 
