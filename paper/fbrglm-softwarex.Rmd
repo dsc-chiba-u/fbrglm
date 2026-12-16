@@ -467,7 +467,9 @@ companion benchmark [@fbrglm-experiments] uses this uniformity for
 a $40$-cell parity sweep against raw `glmnet`, `glmnetUtils`
 [@glmnetUtils], and a `parsnip` [@parsnip] / `workflows`
 [@workflows] pipeline; every `fbrglm` cell matches raw `glmnet` to
-zero absolute difference on rank-full designs.
+zero absolute difference on rank-full designs, at the coefficient,
+fitted-value, and held-out prediction level simultaneously
+(`results/summary/families_full.csv`, 24 cells).
 
 ## Changes in daily practice, adoption, and reproducibility
 
@@ -480,10 +482,14 @@ fit for `print`, `summary`, `coef`, `predict`, `nobs`, `plot`, and
 tidymodels pipelines. Continuous integration runs `R CMD check` on
 four platforms per push; a companion Docker image on Docker Hub and
 GHCR pins the R and package versions used in this paper. In a small
-binomial runtime grid (5 iterations per method, raw timings in
-`results/raw/runtime_small_raw.csv`), `fbrglm` sits at a median
-2.1--4.5$\times$ the raw-`glmnet` cost -- comparable to `glmnetUtils`
-and lighter than the `parsnip` / `workflows` path. Release at
+binomial runtime grid on an Intel Xeon Gold 6226R host (5 iterations
+per method; raw timings in `results/raw/runtime_small_raw.csv`,
+per-cell median / IQR / SD in `results/summary/runtime_small_full.md`,
+environment in `results/summary/environment_metadata.yaml`),
+`fbrglm` sits at a median 1.6--3.5$\times$ the raw-`glmnet` cost
+across four tested configurations -- comparable to `glmnetUtils` and
+lighter than the `parsnip` / `workflows` path; the overhead was not
+measured beyond these configurations. Release at
 [@fbrglm], replication at [@fbrglm-experiments], MIT-licensed.
 Classical SE / z / p / CI are suppressed under regularization
 [@tibshirani2016selective]; dedicated post-selection procedures are
@@ -494,7 +500,11 @@ lasso [@lee2016selective] and modified bootstrap approaches
 alternative tolerances, and sensitivity checks are advisable when the
 numerical rank is ambiguous. Cox, multinomial, and mgaussian are
 experimental for unusual configurations; negbin inherits
-`MASS::glm.nb`'s fixed-`theta` fit.
+`MASS::glm.nb`'s fixed-`theta` fit. Beyond this software context,
+Poisson and gamma GLMs are also staples of statistical process
+control for defect counts and failure rates
+[@montgomery2020spc], a setting the `formula + data + family`
+contract supports directly.
 
 # Conclusions
 
